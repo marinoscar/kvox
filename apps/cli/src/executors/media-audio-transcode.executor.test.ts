@@ -96,6 +96,11 @@ function harness(
     params: options.params ?? { transcriptId: 't-1', bitrateKbps: 96 },
     inputPath: '/tmp/worker/job-1.abc.input',
     input: { objectId: 'obj-1', size: '10000000', mimeType: 'audio/wav' },
+    // The executor downloads its input ('download' mode), so there is no presigned input URL.
+    inputUrl: undefined,
+    refreshInputUrl: async () => {
+      throw new Error('refreshInputUrl is only available in url input mode');
+    },
     api,
     nodeId: 'node-1',
     claimToken: 'claim-1',

@@ -535,9 +535,27 @@
       "originId": "platform:0040_add_alerts",
       "sha256": "ec4af7e5123ecd8bb6faf3505893cb2efab4d793dae84a98d8b7f26f2dff3776",
       "since": "1.0.0"
+    },
+    {
+      "localDir": "20261201234046_notifications_state_counted",
+      "originId": "platform:0041_notifications_state_counted",
+      "sha256": "c9285347971920da5310a279351d8de8acac3bba4b281e227cb025745dafc73c",
+      "since": "1.0.0"
+    },
+    {
+      "localDir": "20261201234047_add_storage_migrations",
+      "originId": "platform:0042_add_storage_migrations",
+      "sha256": "8d37841523a5b4737379df567d5ad3feb37abb0f29dcef416cd34f20167ba181",
+      "since": "1.0.0"
+    },
+    {
+      "localDir": "20261201234048_add_oauth_server",
+      "originId": "platform:0043_add_oauth_server",
+      "sha256": "cc1c32e853e0b559f27cdd2049862f3c5d7062a65506207b20fd3c24f1147d3e",
+      "since": "1.0.0"
     }
   ],
-  "platformVersion": "0.1.0-next.20",
+  "platformVersion": "0.1.0-next.41",
   "rawSqlIndexes": [
     {
       "definition": "CREATE UNIQUE INDEX ask_messages_one_running_turn_uniq_idx ON public.ask_messages USING btree (conversation_id) WHERE ((role = 'assistant'::\"AskMessageRole\") AND (status = ANY (ARRAY['pending'::\"AskMessageStatus\", 'streaming'::\"AskMessageStatus\"])))",
