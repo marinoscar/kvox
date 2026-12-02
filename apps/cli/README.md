@@ -1174,6 +1174,8 @@ does not carry, or the other way round.
 | `KVOX_MEMORY_WATCHDOG` | `false` to disable the memory watchdog and its pre-OOM valve. |
 | `KVOX_MEMORY_THRESHOLD` | heapUsed/heapLimit fraction at which the valve fires. Default about 0.9. |
 | `KVOX_HEAP_SNAPSHOTS` | `false` to disable all three heap-snapshot paths. |
+| `KVOX_NATIVE_THREADS` | Thread cap for native image libraries (libvips and the like), per pipeline. Unset means half the cores, between 1 and 4. |
+| `KVOX_MODELS_DIR` | Directory for model artifacts (`kvox node models pull\|status`). Unset means `<state dir>/models`. |
 
 With `KVOX_SERVER_URL` and `KVOX_TOKEN` set and no config file at all, the
 worker synthesises its settings from the environment and starts. If it cannot

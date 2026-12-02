@@ -13,6 +13,7 @@ import { PrismaSystemService } from '../../src/prisma/prisma-system.service';
 import { installManagedDeleteHook } from '../../src/kvox-objects/managed-delete.hook';
 import { prismaMock } from '../mocks/prisma.mock';
 import { JobWorker } from '@marinoscar/platform-api/jobs';
+import { registerStoragePartBodyParser } from '@marinoscar/platform-api/storage';
 
 export interface TestContext {
   app: NestFastifyApplication;
@@ -189,6 +190,8 @@ export async function createTestApp(
       files: 1,
     },
   });
+  // Mirrors main.ts: the proxied multipart part route reads its body as the raw stream.
+  registerStoragePartBodyParser(app.getHttpAdapter().getInstance());
 
   app.setGlobalPrefix('api');
   // Mirrors main.ts (#469): the managed-object delete veto and abort forward are a Fastify

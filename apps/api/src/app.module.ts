@@ -70,8 +70,13 @@ import configuration from './config/configuration';
     // Scheduling (must be at root level for NestJS 11)
     ScheduleModule.forRoot(),
 
-    // Event emitter for async events
-    EventEmitterModule.forRoot(),
+    // Event emitter for async events. `maxListeners` is raised from eventemitter2's
+    // default of 10: the platform's slices plus this app's jobs adapter subscribe
+    // `job.settled` 11 times since platform next.27 (the storage migration
+    // listener), which is by design, not a leak. Under Jest the default's
+    // MaxListenersExceededWarning crosses realms and `process.emitWarning`
+    // throws, failing every spec that boots AppModule.
+    EventEmitterModule.forRoot({ maxListeners: 25 }),
 
     // Database
     PrismaModule,

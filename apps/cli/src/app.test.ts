@@ -110,6 +110,7 @@ describe('the command surface', () => {
         'heap-snapshot',
         'install-deps',
         'logs',
+        'models',
         'register',
         'service',
         'set-concurrency',
