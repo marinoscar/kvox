@@ -22,7 +22,10 @@ import multipart from '@fastify/multipart';
 import { AppModule } from './app.module';
 import { PrismaService } from './prisma/prisma.service';
 import { registerPlatformDocs } from '@marinoscar/platform-api/host';
-import { simpleUploadFileSizeLimit } from '@marinoscar/platform-api/storage';
+import {
+  registerStoragePartBodyParser,
+  simpleUploadFileSizeLimit,
+} from '@marinoscar/platform-api/storage';
 import { installManagedDeleteHook } from './kvox-objects/managed-delete.hook';
 import { APP_OPENAPI } from './openapi/document';
 
@@ -88,6 +91,12 @@ async function bootstrap() {
       files: 1,
     },
   });
+
+  // The API-proxied multipart part route of the platform storage slice
+  // (`PUT /api/storage/objects/:id/upload/parts/:partNumber`, platform next.27;
+  // served only for a storage driver with no presigned part URLs) receives its
+  // body as the unread request stream. A no-op for every other route.
+  registerStoragePartBodyParser(app.getHttpAdapter().getInstance());
 
   // Global prefix for all routes
   app.setGlobalPrefix('api');

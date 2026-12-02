@@ -118,13 +118,14 @@ Choose the duration that matches how long the token needs to remain valid. Prefe
 
 ## API Reference
 
-The PAT routes are served by the platform identity slice (`/api/pat`), not by the app's own code; `/api/docs` (group "Personal Access Tokens") is the generated source of truth for field names. All PAT endpoints require a valid JWT Bearer token or a PAT. A PAT can be created and revoked by any signed-in user (no permission string).
+The PAT routes are served by the platform identity slice (`/api/pat`), not by the app's own code; `/api/docs` (group "Personal Access Tokens") is the generated source of truth for field names. All PAT endpoints require a valid JWT Bearer token or a PAT. A PAT can be created, revoked and deleted by any signed-in user (no permission string).
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | POST | `/api/pat` | Create a new personal access token |
 | GET | `/api/pat` | List all tokens for the current user |
 | DELETE | `/api/pat/:id` | Revoke a token by ID |
+| DELETE | `/api/pat/:id/permanent` | Permanently delete a revoked or expired token |
 
 ### POST /api/pat
 
@@ -215,6 +216,19 @@ Authorization: Bearer <token>
 
 **Error Responses:**
 - **404 Not Found** - Token not found, does not belong to the current user, or is already revoked
+
+Revoking keeps the row: the token stays in the list with `revokedAt` set.
+
+### DELETE /api/pat/:id/permanent
+
+Permanently delete one of your own tokens. A token must be revoked or expired first (revoke, then delete). Session or PAT credentials work; an OAuth access token is refused. Writes the `pat:deleted` audit event (`name`, `orgId`, `reason` of `revoked` or `expired`) in the same transaction.
+
+**Response:** `204 No Content`.
+
+**Error Responses:**
+- **400 Bad Request** - `id` is not a UUID
+- **404 Not Found** - Token does not exist or belongs to another user
+- **409 Conflict** - Token is still active: "Revoke the token before deleting it"
 
 ---
 

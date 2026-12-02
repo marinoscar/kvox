@@ -63,13 +63,27 @@ class PlatformAbortStandIn {
   }
 }
 
-/** Reads the caller from `Authorization: Bearer <user id>` (the header the abort forward carries); none is the platform guard's 401. */
+/**
+ * Reads the caller from `Authorization: Bearer <user id>` (the header the abort forward carries); none is the platform guard's 401.
+ * Sets `request.requestUser` as the platform's guards do: since platform next.26 `@CurrentUser()` converts a bare
+ * `request.user` graph with `toRequestUser`, which a stand-in user without roles cannot satisfy.
+ */
 const testGuard = {
-  canActivate(context: { switchToHttp(): { getRequest(): { headers: Record<string, string>; user?: unknown } } }) {
+  canActivate(context: {
+    switchToHttp(): { getRequest(): { headers: Record<string, string>; user?: unknown; requestUser?: unknown } };
+  }) {
     const request = context.switchToHttp().getRequest();
     const user = /^Bearer (.+)$/.exec(request.headers['authorization'] ?? '')?.[1];
     if (!user) return false;
     request.user = { id: user, activeOrgId: ORG };
+    request.requestUser = {
+      id: user,
+      email: `${user}@example.test`,
+      roles: [],
+      permissions: [],
+      isActive: true,
+      activeOrgId: ORG,
+    };
     return true;
   },
 };

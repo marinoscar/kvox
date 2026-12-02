@@ -93,6 +93,10 @@ model User {
   pushSubscriptions      PushSubscription[]      @relation("UserPushSubscriptions")
   broadcastsCreated      NotificationBroadcast[] @relation("BroadcastAuthor")
 
+  // composed from package:oauth.prisma
+  oauthClientsCreated OAuthClient[] @relation("OAuthClientCreatedBy")
+  oauthGrants         OAuthGrant[]  @relation("UserOAuthGrants")
+
   // composed from package:settings.prisma
   userSettings           UserSettings?
   settingsUpdates        SystemSettings[]        @relation("SettingsUpdater")
@@ -109,7 +113,9 @@ model User {
   grantsGiven         Grant[]       @relation("GrantGrantedBy")
 
   // composed from package:storage.prisma
-  storageObjects         StorageObject[]         @relation("UserStorageObjects")
+  storageObjects               StorageObject[]       @relation("UserStorageObjects")
+  storageMigrationRunsStarted  StorageMigrationRun[] @relation("StorageMigrationRunsStarted")
+  storageMigrationRunsCancelled StorageMigrationRun[] @relation("StorageMigrationRunsCancelled")
 
   // composed from package:webhooks.prisma
   webhookEndpoints WebhookEndpoint[] @relation("WebhookEndpointOwner")
@@ -381,6 +387,7 @@ enum PatDurationUnit {
   months
 }
 
+// @extensible — back-relations only, added with "extend model PersonalAccessToken { ... }" in a fragment
 model PersonalAccessToken {
   id            String          @id @default(uuid()) @db.Uuid
   userId        String          @map("user_id") @db.Uuid
@@ -574,6 +581,9 @@ model Organization {
   // composed from package:notifications.prisma
   notificationBroadcasts NotificationBroadcast[] @relation("BroadcastTargetOrg")
 
+  // composed from package:oauth.prisma
+  oauthGrants OAuthGrant[]
+
   // composed from package:settings.prisma
   settings OrgSettings?
 
@@ -584,8 +594,10 @@ model Organization {
   grants       Grant[]
 
   // composed from package:storage.prisma
-  storageObjects      StorageObject[]
-  storageObjectChunks StorageObjectChunk[]
+  storageObjects        StorageObject[]
+  storageObjectChunks   StorageObjectChunk[]
+  storageMigrationRuns  StorageMigrationRun[]
+  storageMigrationItems StorageMigrationItem[]
 
   // composed from package:webhooks.prisma
   webhookEndpoints WebhookEndpoint[]

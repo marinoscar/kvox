@@ -1943,7 +1943,7 @@ The configuration is held in the `storage` system-settings namespace plus the cr
 
 ### Personal Access Tokens
 
-Long-lived, user-created bearer tokens (`pat_…`) for non-browser clients such as the CLI or CI. Served by the platform identity slice (`/api/pat`). Three routes, all `@Auth()` with **no permission string** — deliberately: the resource is the caller's own token, scoped by `userId` in the query itself, the same ownership-scoped posture `/api/user-settings` and `/api/user-data` take. A PAT presents as `Authorization: Bearer pat_…` and carries the permissions of the user who minted it. Only a SHA-256 hash of the token is stored.
+Long-lived, user-created bearer tokens (`pat_…`) for non-browser clients such as the CLI or CI. Served by the platform identity slice (`/api/pat`). Four routes, all `@Auth()` with **no permission string** — deliberately: the resource is the caller's own token, scoped by `userId` in the query itself, the same ownership-scoped posture `/api/user-settings` and `/api/user-data` take. A PAT presents as `Authorization: Bearer pat_…` and carries the permissions of the user who minted it. Only a SHA-256 hash of the token is stored.
 
 #### POST /pat
 Create a new personal access token.
@@ -1981,12 +1981,23 @@ List the current user's tokens, across every organization. The raw token is neve
 **Response:** an array of `{ id, name, tokenPrefix, durationValue, durationUnit, expiresAt, lastUsedAt (null if never used), createdAt, revokedAt (null if active), orgId }`. The list is not filtered: a revoked or expired token stays until the `auth.token.cleanup` job deletes it (expired, or revoked more than 30 days ago).
 
 #### DELETE /pat/:id
-Revoke a token.
+Revoke a token. Revoking sets `revokedAt`; the row is not removed, so the token stays in `GET /pat` until it is deleted with `DELETE /pat/:id/permanent` or purged by the cleanup job.
 
 **Response:** HTTP 204 No Content.
 
 **Error Cases:**
 - 404 Not Found - Token not found, not yours, or already revoked
+
+#### DELETE /pat/:id/permanent
+Permanently delete one of the caller's own tokens that is already revoked or expired. Same `@Auth()` as revoke: a session or PAT credential works, an OAuth access token is refused. The `pat:deleted` audit event (meta: `name`, `orgId`, `reason` = `revoked` | `expired`) is written in the same transaction as the delete.
+
+**Path parameter:** `id` (UUID; a non-UUID is a 400).
+
+**Response:** HTTP 204 No Content.
+
+**Error Cases:**
+- 404 Not Found - Token does not exist or belongs to another user
+- 409 Conflict - Token is still active (not revoked, not expired): "Revoke the token before deleting it"
 
 ---
 

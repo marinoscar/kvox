@@ -318,6 +318,16 @@
       "scope": "system"
     },
     {
+      "name": "oauth_clients:read",
+      "description": "View OAuth clients",
+      "scope": "system"
+    },
+    {
+      "name": "oauth_clients:write",
+      "description": "Manage OAuth clients: pre-register, edit, disable, rotate secrets, delete",
+      "scope": "system"
+    },
+    {
       "name": "transcripts:read",
       "description": "Read own and shared transcripts (list, get, segments, versions, exporters)",
       "scope": "org"
@@ -393,7 +403,9 @@
       "system_webhooks:read",
       "system_webhooks:write",
       "alerts:read",
-      "alerts:write"
+      "alerts:write",
+      "oauth_clients:read",
+      "oauth_clients:write"
     ],
     "contributor": [
       "user_settings:read",

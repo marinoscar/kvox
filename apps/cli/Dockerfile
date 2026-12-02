@@ -119,6 +119,8 @@ ENV KVOX_HEAP_TUNED=""
 ENV KVOX_MEMORY_WATCHDOG=""
 ENV KVOX_MEMORY_THRESHOLD=""
 ENV KVOX_HEAP_SNAPSHOTS=""
+ENV KVOX_NATIVE_THREADS=""
+ENV KVOX_MODELS_DIR=""
 
 RUN mkdir -p /var/lib/worker && chown -R node:node /var/lib/worker /app
 # Non-root. A worker reads one config file and talks HTTPS to one server; it
