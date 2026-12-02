@@ -124,6 +124,10 @@ const KVOX_JOB_TYPES = [
   'alerts.evaluate',
   'alerts.evaluate_event',
   'alerts.incidents_purge',
+  // platform storage slice, copy-only provider migration (platform next.27, #835): registered
+  // by the storage config module, strings are the platform's.
+  'storage.migrate_plan',
+  'storage.migrate_object',
   // the domain packages' webhook publisher (`@marinoscar/kvox-api/webhooks`, #795)
   'kvox.webhook_emit',
   // retired by #468 step 6: handlers deleted, labels kept
