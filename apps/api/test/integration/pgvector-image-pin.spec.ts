@@ -173,16 +173,8 @@ describe('pgvector Postgres image pin (issue #178, epic #165)', () => {
     // The deploy engine is `@marinoscar/platform-cli` since #482 (it used to be
     // apps/cli/src/deploy/checks/database.ts), so the constant is read from the
     // installed package's build.
-    // Resolved from the CLI workspace: npm may install the package under
-    // apps/cli/node_modules rather than hoist it (it does since next.47).
-    const platformCliRoot = path.dirname(
-      require.resolve('@marinoscar/platform-cli/package.json', {
-        paths: [path.join(REPO_ROOT, 'apps', 'cli'), REPO_ROOT],
-      }),
-    );
-    const source = fs.readFileSync(
-      path.join(platformCliRoot, 'dist/engine/deploy/checks/database.js'),
-      'utf8',
+    const source = readRepoFile(
+      'node_modules/@marinoscar/platform-cli/dist/engine/deploy/checks/database.js',
     );
     const match = /const PSQL_IMAGE = '([^']+)';/.exec(source);
     expect(match).not.toBeNull();
