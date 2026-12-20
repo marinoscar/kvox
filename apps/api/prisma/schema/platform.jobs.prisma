@@ -334,6 +334,11 @@ model Job {
   // just the required other half of that one-to-one relation.
   backupRun DatabaseBackupRun?
 
+  // composed from package:software-update.prisma
+  // The `software_update_runs` row this job drove, if any. The other half of
+  // `SoftwareUpdateRun.jobId`.
+  softwareUpdateRun SoftwareUpdateRun?
+
   // composed from app:kvox.ask.prisma
   // Back-relations onto the platform's Job (an `extend model` block holds back-relation fields only).
   // The `ask_messages` assistant turn this job is producing (or produced),

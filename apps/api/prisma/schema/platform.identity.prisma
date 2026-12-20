@@ -112,6 +112,10 @@ model User {
   grantsRevoked       Grant[]       @relation("GrantRevokedBy")
   grantsGiven         Grant[]       @relation("GrantGrantedBy")
 
+  // composed from package:software-update.prisma
+  // Who requested each software update run (#1231). `SetNull` on delete.
+  softwareUpdateRuns SoftwareUpdateRun[] @relation("UserSoftwareUpdateRuns")
+
   // composed from package:storage.prisma
   storageObjects               StorageObject[]       @relation("UserStorageObjects")
   storageMigrationRunsStarted  StorageMigrationRun[] @relation("StorageMigrationRunsStarted")

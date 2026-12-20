@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-next.42",
+  "version": "0.1.0-next.47",
   "identity": {
     "cliName": "kvox",
     "envPrefix": "KVOX_",
@@ -15,7 +15,7 @@
         "infra/compose/dev.compose.yml": "5c289ee8d21b816550c677b3dc35de37c7a8a7033bbd3a2b0c7c2b477825d07c",
         "infra/compose/devdb.compose.yml": "3eb626711e6a4cd68178fe09ed8449c10c9c862782f1797891ad2a61bf9f6441",
         "infra/compose/prod.compose.yml": "027ca7b6c38af5c056a465d849af205528f78a3c2ebc6a57b7a8534877125e6a",
-        "infra/compose/vps.compose.yml": "340f144c0f91a3909f560f56d871e45bf1464ddaea717df3e3dbf70e3fbc4ebd",
+        "infra/compose/vps.compose.yml": "564afb7f17c1b49ac18eb59b58fa4e79d353d3f07096701295e36f520f86c70d",
         "infra/compose/worker.compose.yml": "75aefe20fc5c7a4dfc9bf12f7bb748f29db811fb32e805d0b1a4265ffff7e317",
         "infra/compose/worker.build.compose.yml": "8675ce8b0dfb5e8de057d9fed224bea918abfebf6c856d8c643156baf28c27d8",
         "infra/compose/test.compose.yml": "3ec119076ce0f37d9ac8864c1167869c65c9b0f5cc6b8b7ca3aee9d5a551fb44",
@@ -28,8 +28,8 @@
     "nginx": {
       "files": {
         "infra/nginx/nginx.conf": "e9543d3d1e83781be09f4d3a7e2bb2e9340a10aef55d429edcd6a658e82bb119",
-        "infra/nginx/csp.conf": "ba4bf880363112fc3a1780c1acddc2f394ddd9a208ba84216756504dceb3f839",
-        "infra/nginx/csp.dev.conf": "f5f1f5d84763b501ec76a1381e77e46cc95e36268afc78ebfca4e46dc9eefc02",
+        "infra/nginx/csp.conf": "2d4f1c07186048e4d65f9f45f4fa0eb3a0527a0e27335be3a3355dd9bfdf30d3",
+        "infra/nginx/csp.dev.conf": "7e4c79f449005c86b7c51282116ff75b6e003cd4e26e64f21aaaed8b013e9f06",
         "infra/nginx/platform/security-headers.conf": "0beb0dfec1aab5c0215ff916b3ac0c26c318cd2da278673f5806b4f40d5ae3c1",
         "infra/nginx/platform/sse-proxy.conf": "09d146b21acf14a29c8b5b4341b764d23c9be8319ff5d02359bd2c6d0d1cabe0",
         "infra/nginx/platform/android-app.conf": "f8afebca96460e907d25586cb3fa7754adf82e6e1088cfc1c4a3ac099fe1962e",
@@ -38,7 +38,7 @@
     },
     "env": {
       "files": {
-        "infra/compose/.env.example": "6ff6ec2abda52563ddf95d674bb4fead93ec10227a8964799f0d9d1d4b143cdb",
+        "infra/compose/.env.example": "d628561b5ff8c8ed42330d2892c79736993f7124d1aa3b777976b629a8ccc59d",
         "infra/compose/.env.worker.example": "2312133c79cc66ab16900544fe0fc721dfdd69e787ed7d8eb8909e7b377a5baf"
       }
     },
