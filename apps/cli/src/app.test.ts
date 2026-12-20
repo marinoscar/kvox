@@ -94,7 +94,18 @@ describe('the command surface', () => {
     const deploy = cli.program.commands.find((command) => command.name() === 'deploy');
 
     expect(deploy?.commands.map((command) => command.name()).sort()).toEqual(
-      ['about', 'certs', 'doctor', 'install', 'list', 'status', 'uninstall', 'update'].sort(),
+      // `runner` (#840): the host update runner the admin Software update page hands requests to.
+      ['about', 'certs', 'doctor', 'install', 'list', 'runner', 'status', 'uninstall', 'update'].sort(),
+    );
+  });
+
+  it('exposes the update runner subcommands (#840)', () => {
+    const cli = createCli(APP_CLI_OPTIONS);
+    const deploy = cli.program.commands.find((command) => command.name() === 'deploy');
+    const runner = deploy?.commands.find((command) => command.name() === 'runner');
+
+    expect(runner?.commands.map((command) => command.name()).sort()).toEqual(
+      expect.arrayContaining(['install', 'status', 'uninstall']),
     );
   });
 

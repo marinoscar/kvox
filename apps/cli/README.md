@@ -758,6 +758,18 @@ Inspect or renew this deployment's TLS certificate
 | `--staging` | Use Let's Encrypt staging, which is not trusted by browsers |
 | `--json` | Print a machine-readable report on stdout |
 
+#### `kvox deploy runner`
+
+The host update runner behind **Administration → Software update** (#840): a systemd `.path`/`.service` pair that runs `kvox deploy update` for each signed request the API writes into `<deploy root>/update-spool`. `deploy install` and `deploy update` install or refresh it (step `update-runner`; `--skip-update-runner` skips it); without passwordless sudo the step prints the command to run once.
+
+| Subcommand | What it does |
+|---|---|
+| `runner install` | Install the units (needs root: `sudo env "PATH=$PATH" kvox deploy runner install`) |
+| `runner status` | Show whether the runner is installed and active, the user it runs as and its latest runs |
+| `runner uninstall` | Remove the units (needs root); `deploy uninstall` removes them too |
+
+Guide: [Updating from the admin UI](../../docs/deployment/vps.md#updating-from-the-admin-ui-840).
+
 #### `kvox deploy uninstall`
 
 Remove a deployment from this server
