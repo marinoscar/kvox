@@ -328,6 +328,16 @@
       "scope": "system"
     },
     {
+      "name": "software_update:read",
+      "description": "View the deployed version, the latest update check and update runs",
+      "scope": "system"
+    },
+    {
+      "name": "software_update:write",
+      "description": "Check for updates, update the deployed application and cancel an update",
+      "scope": "system"
+    },
+    {
       "name": "transcripts:read",
       "description": "Read own and shared transcripts (list, get, segments, versions, exporters)",
       "scope": "org"
@@ -405,7 +415,9 @@
       "alerts:read",
       "alerts:write",
       "oauth_clients:read",
-      "oauth_clients:write"
+      "oauth_clients:write",
+      "software_update:read",
+      "software_update:write"
     ],
     "contributor": [
       "user_settings:read",

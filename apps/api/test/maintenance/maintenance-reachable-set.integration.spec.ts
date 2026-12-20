@@ -65,6 +65,17 @@ const EXPECTED_REACHABLE = [
   // apply; only the maintenance 503 is waived.
   'GET /api/admin/about',
 
+  // The software-update slice (#840): the update itself opens a maintenance window,
+  // so the page must keep following it. Status, form, runs, one run, its events
+  // and cancel are exempt in the package; authentication and `software_update:*`
+  // still apply. Starting an update (`POST /runs`) and `POST /check` are not.
+  'GET /api/admin/software-update',
+  'GET /api/admin/software-update/form',
+  'GET /api/admin/software-update/runs',
+  'GET /api/admin/software-update/runs/{id}',
+  'GET /api/admin/software-update/runs/{id}/events',
+  'POST /api/admin/software-update/runs/{id}/cancel',
+
   // Signing in, staying signed in, signing out, and the identity lookup the
   // maintenance page needs to know whether the viewer is an admin.
   'GET /api/auth/google',

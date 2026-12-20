@@ -47,6 +47,8 @@ import { doctorSettingsPage } from '@marinoscar/platform-web/doctor/ui';
 // Webhooks and Alerts (#795): cards from the slices as data.
 import { webhooksAdminSections } from '@marinoscar/platform-web/webhooks/ui';
 import { alertsAdminCards } from '@marinoscar/platform-web/alerts/ui';
+// Software update (#840): the slice's Operations card, as data.
+import { softwareUpdateAdminSections } from '@marinoscar/platform-web/software-update/ui';
 import { setupGuideSettingsPage } from '@marinoscar/platform-web/onboarding/ui';
 // Factory reset (#562; a packaged page: card and icon from its descriptor) and
 // the label of the `Danger Zone` group both registries pin last.
@@ -554,6 +556,12 @@ export const ADMIN_SECTIONS: SettingsSectionDef[] = [
       // the page. OPERATIONS: deliveries are work dispatched and watched. The slice's
       // `organizations` card is NOT spread (`feature: 'orgs'`; this deployment runs single-org).
       ...webhooksAdminSections.operations,
+      // #840. `Software update`, APPENDED last in `Operations`: update the deployed
+      // application through the host runner. `software_update:read` is the SYSTEM
+      // permission every read route of the packaged `/api/admin/software-update`
+      // controller enforces; check, start and cancel (`software_update:write`) are gated
+      // inside the page. No `feature`.
+      ...softwareUpdateAdminSections.operations,
     ],
   },
   {

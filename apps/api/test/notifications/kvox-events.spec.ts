@@ -65,6 +65,9 @@ const EXPECTED: ExpectedEvent[] = [
   { key: 'alerts.alert_fired', channels: ['email', 'browser', 'push'], mandatory: false, defaultEnabled: true, emailTemplate: 'alert-fired' },
   { key: 'alerts.alert_resolved', channels: ['email', 'browser'], mandatory: false, defaultEnabled: true, emailTemplate: 'alert-resolved' },
   { key: 'webhooks.endpoint_disabled', channels: ['email', 'browser'], mandatory: false, defaultEnabled: true, emailTemplate: 'webhook-endpoint-disabled' },
+  // The software-update slice (#840), appended: browser only, to the administrator who started the run.
+  { key: 'software_update.succeeded', channels: ['browser'], mandatory: false, defaultEnabled: true },
+  { key: 'software_update.failed', channels: ['browser'], mandatory: false, defaultEnabled: true },
 ];
 
 type BrowserRender = (data: unknown) => { title: string; body: string; link?: string };
@@ -74,7 +77,7 @@ function browserRender(key: string): BrowserRender | undefined {
 }
 
 describe('the events the application ships', () => {
-  it('registers exactly the twenty events, in the preferences matrix order', () => {
+  it('registers exactly the twenty-two events, in the preferences matrix order', () => {
     expect(listNotificationEvents().map((event) => event.key)).toEqual(EXPECTED.map((event) => event.key));
   });
 

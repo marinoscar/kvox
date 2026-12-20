@@ -663,6 +663,15 @@ Voice-based speaker suggestions ([ontology §8.1](../specs/ontology.md#81-voicep
 - **ffmpeg** is required to decode the audio and is already in the API image. Resource cost while matching: about 4 s of CPU per minute of audio and about 330 MB of resident memory with the model loaded, in a worker thread.
 - **Verify** with `deploy doctor`: `voiceprint-model-egress`, `api-memory-limit`, `pgvector-extension` (required), `api-ffmpeg` and `voiceprint-model-cache`; ids, conditions and remedies are in the [CLI README](../../apps/cli/README.md#kvox-deploy-doctor).
 
+### Updating from the admin UI (#840)
+
+Since platform `0.1.0-next.47` an administrator can update the deployment from **Administration → Operations → Software update** (`/admin/settings/software-update`) instead of a shell. The page needs `software_update:read`; checking, starting and cancelling an update need `software_update:write` (both Admin only). The API never runs the update itself: it writes a signed request into `<deploy root>/update-spool`, and a host runner (a systemd `.path`/`.service` pair) runs `kvox deploy update` for it, writing progress the page follows across the API restart. Spec: the platform's `docs/specs/software-update.md`.
+
+1. **Install the runner.** `kvox deploy install` and `kvox deploy update` install or refresh it (the `update-runner` step, which also provisions `UPDATE_RUNNER_SECRET` and the `update-spool` mount). Without passwordless sudo the step ends skipped and prints the command to run once, from the deployment folder, as the user who deploys: `sudo env "PATH=$PATH" kvox deploy runner install`.
+2. **Check it.** `kvox deploy runner status` shows whether the units are installed and active, and the user the runner runs as. The page shows the same as a chip; with no runner it offers the install command instead of the Update button.
+3. **Back up first.** The wizard's "Back up first" option takes a database backup through the db-backup slice (the same runner as `/admin/settings/db-backup`) before the update starts; the page says why when it is unavailable (the backup storage provider is not configured or not the active one).
+4. **Remove it.** `kvox deploy runner uninstall`, or `kvox deploy uninstall`, which removes the units with the rest.
+
 ### The generated infrastructure files (#483)
 
 `infra/` is no longer maintained by hand. `npm run platform:infra:sync` renders it
