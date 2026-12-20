@@ -251,6 +251,8 @@ const TelemetryDashboardPage = lazy(
 const WebhooksPage = lazy(() =>
   import('@marinoscar/platform-web/webhooks/ui').then((m) => ({ default: m.WebhooksPage })),
 );
+// Software update (#840): the packaged admin page (update wizard, live progress, history).
+const SoftwareUpdatePage = lazy(() => import('@marinoscar/platform-web/software-update/ui'));
 // Alerts (#795): the packaged page, and the firing banner the telemetry dashboard
 // shows in its `BeforeContent` slot (telemetry does not depend on alerts; the app joins them here).
 const AlertsPage = lazy(() =>
@@ -563,6 +565,22 @@ function AppRoutes() {
                         fallback={<Navigate to="/" replace />}
                       >
                         <WebhooksPage scope="system" />
+                      </RequirePermission>
+                    }
+                  />
+                  {/* #840. The `Software update` card's route: `software_update:read`, the
+                      string every read route of `/api/admin/software-update` enforces
+                      (`SOFTWARE_UPDATE_PERMISSIONS`; a literal because the registry tests read
+                      this file). Check, start and cancel (`software_update:write`) are gated
+                      inside the page. */}
+                  <Route
+                    path="/admin/settings/software-update"
+                    element={
+                      <RequirePermission
+                        permission="software_update:read"
+                        fallback={<Navigate to="/" replace />}
+                      >
+                        <SoftwareUpdatePage />
                       </RequirePermission>
                     }
                   />

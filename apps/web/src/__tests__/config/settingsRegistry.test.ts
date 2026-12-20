@@ -504,6 +504,8 @@ describe('the Operations group (#266)', () => {
       'Doctor',
       // #795 — the webhooks slice's system card, APPENDED for the same reason.
       'Webhooks',
+      // #840 — the software-update slice's card, APPENDED for the same reason.
+      'Software update',
     ]);
   });
 
@@ -1292,9 +1294,10 @@ describe('the Doctor card (#464)', () => {
     'utf8',
   );
 
-  it('is routed to /admin/settings/doctor and not inert, and only the appended Webhooks card (#795) follows it', () => {
-    expect(operations?.cards.at(-1)?.title).toBe('Webhooks');
-    expect(operations?.cards.at(-2)?.title).toBe('Doctor');
+  it('is routed to /admin/settings/doctor and not inert, and only the appended Webhooks (#795) and Software update (#840) cards follow it', () => {
+    expect(operations?.cards.at(-1)?.title).toBe('Software update');
+    expect(operations?.cards.at(-2)?.title).toBe('Webhooks');
+    expect(operations?.cards.at(-3)?.title).toBe('Doctor');
     expect(doctor?.path).toBe('/admin/settings/doctor');
     expect(doctor?.disabled).toBeUndefined();
     expect(doctor?.Icon).toBeDefined();
