@@ -44,6 +44,7 @@ import { BroadcastsModule, notificationsModule } from './platform/notifications/
 import { dbBackupModule } from './platform/db-backup/db-backup.config';
 import { telemetryModule } from './platform/telemetry/telemetry.config';
 import { alertsModule } from './platform/alerts/alerts.config';
+import { softwareUpdateModule } from './platform/software-update/software-update.config';
 import { webhooksModule } from './platform/webhooks/webhooks.config';
 import { LoggerModule } from './common/logger/logger.module';
 import { KvoxModule } from './kvox/kvox.module';
@@ -228,6 +229,12 @@ import configuration from './config/configuration';
     // Binding: `platform/webhooks/webhooks.config.ts`; the `KVOX_WEBHOOKS` port is bound in
     // `platform-kvox/`.
     webhooksModule,
+
+    // Software update (#840): update the deployed application from the admin UI
+    // (`/api/admin/software-update`, `software_update:read|write`) through the host
+    // runner `<cli> deploy runner install` sets up, with an optional backup first
+    // through the db-backup slice. Binding: `platform/software-update/`.
+    softwareUpdateModule,
 
     // About (#124, epic #118; the platform's since #464): `GET /api/admin/about`,
     // the deployment record the CLI wrote plus live runtime and database facts,

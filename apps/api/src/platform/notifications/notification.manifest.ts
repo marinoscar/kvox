@@ -47,6 +47,7 @@ import {
   registerEmailTemplates,
   registerPlatformEmailTemplates,
 } from '@marinoscar/platform-api/email';
+import { SOFTWARE_UPDATE_NOTIFICATIONS } from '@marinoscar/platform-api/software-update';
 
 import { KVOX_EMAIL_TEMPLATES, registerKvoxEmailTemplateOverrides } from '../../email-templates';
 import { ALLOWLIST_REMINDER_NOTIFICATIONS } from '../../notifications-registry/allowlist-reminder.notifications';
@@ -91,5 +92,7 @@ if (!registered) {
     ...ALERTS_NOTIFICATIONS,
     // `webhooks.endpoint_disabled`: sent to the owner of a switched-off endpoint.
     ...WEBHOOKS_NOTIFICATIONS,
+    // The software-update slice's two browser events (#840), appended after the others.
+    ...SOFTWARE_UPDATE_NOTIFICATIONS,
   ]);
 }

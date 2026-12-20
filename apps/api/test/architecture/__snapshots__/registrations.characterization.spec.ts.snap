@@ -383,6 +383,32 @@ exports[`Domain registrations characterization HTTP responses GET /api/notificat
       ],
       "defaultEnabled": true,
       "mandatory": false
+    },
+    {
+      "key": "software_update.succeeded",
+      "label": "Software update succeeded",
+      "description": "Sent to the administrator who started a software update when it finishes successfully.",
+      "channels": [
+        "browser"
+      ],
+      "declaredChannels": [
+        "browser"
+      ],
+      "defaultEnabled": true,
+      "mandatory": false
+    },
+    {
+      "key": "software_update.failed",
+      "label": "Software update failed",
+      "description": "Sent to the administrator who started a software update when it fails, is cancelled or loses its runner.",
+      "channels": [
+        "browser"
+      ],
+      "declaredChannels": [
+        "browser"
+      ],
+      "defaultEnabled": true,
+      "mandatory": false
     }
   ],
   "meta": {
@@ -601,6 +627,24 @@ exports[`Domain registrations characterization pure registry values NOTIFICATION
     "description": "Sent to the owner of a webhook endpoint when it is switched off after repeated failures or a 410 Gone.",
     "key": "webhooks.endpoint_disabled",
     "label": "Webhook endpoint disabled",
+  },
+  {
+    "channels": [
+      "browser",
+    ],
+    "defaultEnabled": true,
+    "description": "Sent to the administrator who started a software update when it finishes successfully.",
+    "key": "software_update.succeeded",
+    "label": "Software update succeeded",
+  },
+  {
+    "channels": [
+      "browser",
+    ],
+    "defaultEnabled": true,
+    "description": "Sent to the administrator who started a software update when it fails, is cancelled or loses its runner.",
+    "key": "software_update.failed",
+    "label": "Software update failed",
   },
 ]
 `;
